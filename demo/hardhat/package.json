@@ -1,0 +1,17 @@
+{
+  "name": "qore-hardhat-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "hardhat build",
+    "test": "node --test --test-concurrency=1 --test-force-exit test/"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.2.3",
+    "@nomicfoundation/hardhat-verify": "^3.1.6",
+    "@qorechain/evm-contracts": "file:../../packages/contracts",
+    "@qorechain/hardhat-plugin": "file:../../packages/hardhat-plugin",
+    "ethers": "^6.18.0",
+    "hardhat": "^3.25.0"
+  }
+}

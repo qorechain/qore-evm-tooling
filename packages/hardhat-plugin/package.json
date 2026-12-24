@@ -1,0 +1,64 @@
+{
+  "name": "@qorechain/hardhat-plugin",
+  "version": "0.1.0",
+  "description": "QoreChain EVM support for Hardhat 3: network presets, a per-transaction gas-cap guard, precompile helpers and an Etherscan-compatible verify task.",
+  "license": "Apache-2.0",
+  "author": "QoreChain Association",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json",
+    "./mock/etherscan-mock.js": "./mock/etherscan-mock.js"
+  },
+  "files": [
+    "src",
+    "mock",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-force-exit test/"
+  },
+  "peerDependencies": {
+    "hardhat": "^3.0.0"
+  },
+  "dependencies": {
+    "@qorechain/evm": "^0.17.1",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.2.3",
+    "ethers": "^6.18.0",
+    "hardhat": "^3.25.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qorechain/qore-evm-tooling.git",
+    "directory": "packages/hardhat-plugin"
+  },
+  "homepage": "https://github.com/qorechain/qore-evm-tooling#readme",
+  "bugs": {
+    "url": "https://github.com/qorechain/qore-evm-tooling/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "qorechain",
+    "hardhat",
+    "hardhat-plugin",
+    "hardhat3",
+    "evm",
+    "gas-cap",
+    "precompiles",
+    "verify"
+  ]
+}

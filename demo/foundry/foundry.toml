@@ -1,0 +1,33 @@
+# Demo project: the QoreChain preset (packages/foundry/foundry.toml) plus paths for this repo.
+[profile.default]
+src = "../hardhat/contracts"   # the same Counter / QoreProbe sources as the Hardhat demo
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+remappings = [
+  "@qorechain/evm-contracts/=../../packages/contracts/",
+  "qore-foundry/=../../packages/foundry/src/",
+  "demo-contracts/=../hardhat/contracts/",
+]
+allow_paths = ["../../packages", "../hardhat"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+gas_limit = 16777216
+
+[rpc_endpoints]
+qore_diana = "https://evm-testnet.qore.host"
+qore_mainnet = "https://evm.qore.host"
+qore_local = "http://127.0.0.1:8545"
+
+# QoreChain explorer, Etherscan-compatible API, one path per network. The explorer accepts
+# any non-empty key today. Verify with `--verifier custom` (forge's etherscan verifier asks
+# for an Etherscan key on chains it does not know):
+#   forge verify-contract <addr> src/C.sol:C --verifier custom \
+#     --verifier-url https://explore.qore.network/api/etherscan/testnet --verifier-api-key any \
+#     --chain 9800 --watch
+[etherscan]
+qore_diana = { key = "any", url = "https://explore.qore.network/api/etherscan/testnet", chain = 9800 }
+qore_mainnet = { key = "any", url = "https://explore.qore.network/api/etherscan/mainnet", chain = 9801 }

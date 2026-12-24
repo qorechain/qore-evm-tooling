@@ -1,0 +1,13 @@
+node_modules/
+.keys/
+*.log
+cache/
+artifacts/
+out/
+broadcast/
+types/
+coverage/
+.env
+demo/*/diana-*.json
+demo/*/diana-*.txt
+demo/verify-requests.jsonl

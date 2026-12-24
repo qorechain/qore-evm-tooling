@@ -1,0 +1,31 @@
+{
+  "name": "@qorechain/evm-contracts",
+  "version": "0.1.0",
+  "description": "Solidity interfaces and helpers for the QoreChain EVM precompiles.",
+  "license": "Apache-2.0",
+  "author": "QoreChain Association",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qorechain/qore-evm-tooling.git",
+    "directory": "packages/contracts"
+  },
+  "homepage": "https://github.com/qorechain/qore-evm-tooling#readme",
+  "bugs": {
+    "url": "https://github.com/qorechain/qore-evm-tooling/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "qorechain",
+    "solidity",
+    "precompiles",
+    "evm",
+    "post-quantum"
+  ]
+}

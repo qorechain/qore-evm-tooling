@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# qcast: `cast` with the QoreChain gas-cap guard. Refuses `send`/`mktx` with a --gas-limit
+# above the per-transaction cap (16,777,216 from chain v3.3.0) before anything is signed,
+# then runs cast unchanged. QORE_GAS_CAP overrides the cap; QORE_GAS_CAP=off disables the check.
+set -euo pipefail
+CAP="${QORE_GAS_CAP:-16777216}"
+sub="${1:-}"
+if [[ "$CAP" != "off" && ( "$sub" == "send" || "$sub" == "s" || "$sub" == "mktx" || "$sub" == "m" ) ]]; then
+  args=("$@")
+  for ((i = 0; i < ${#args[@]}; i++)); do
+    a="${args[$i]}"
+    v=""
+    case "$a" in
+      --gas-limit=*) v="${a#--gas-limit=}" ;;
+      --gas-limit) v="${args[$((i + 1))]:-}" ;;
+    esac
+    if [[ -n "$v" ]]; then
+      if [[ "$v" =~ ^0x[0-9a-fA-F]+$ ]]; then n=$((v)); elif [[ "$v" =~ ^[0-9]+$ ]]; then n="$v"; else n=""; fi
+      if [[ -n "$n" ]] && ((n > CAP)); then
+        printf 'QoreChain gas-cap guard: --gas-limit %s is above the per-transaction cap of %s. The network refuses any EVM transaction above the cap. Lower the gas limit, or split the work. Nothing was sent.\n' "$v" "$CAP" >&2
+        exit 64
+      fi
+    fi
+  done
+fi
+exec cast "$@"

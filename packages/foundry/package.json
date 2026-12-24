@@ -1,0 +1,40 @@
+{
+  "name": "@qorechain/foundry",
+  "version": "0.1.0",
+  "description": "QoreChain for Foundry: a foundry.toml profile with the per-transaction gas cap, Solidity test and script helpers, and qcast (cast with the gas-cap guard).",
+  "keywords": [
+    "qorechain",
+    "foundry",
+    "forge",
+    "cast",
+    "evm",
+    "gas-cap"
+  ],
+  "license": "Apache-2.0",
+  "author": "QoreChain Association",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qorechain/qore-evm-tooling.git",
+    "directory": "packages/foundry"
+  },
+  "homepage": "https://github.com/qorechain/qore-evm-tooling#readme",
+  "bugs": {
+    "url": "https://github.com/qorechain/qore-evm-tooling/issues"
+  },
+  "bin": {
+    "qcast": "bin/qcast"
+  },
+  "files": [
+    "foundry.toml",
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@qorechain/evm-contracts": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

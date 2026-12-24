@@ -1,0 +1,15 @@
+{
+  "name": "qore-account-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Testnet helper for the QoreChain EVM tooling demos: create an account, register its post-quantum key, open an EVM window.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@cosmjs/stargate": "^0.32.4",
+    "@qorechain/evm": "^0.17.1",
+    "@qorechain/sdk": "^0.17.1",
+    "ethers": "^6.18.0",
+    "viem": "^2.58.15"
+  }
+}

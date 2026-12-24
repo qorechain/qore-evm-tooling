@@ -1,0 +1,43 @@
+# QoreChain preset for Foundry. Copy the [profile.qorechain] block, [rpc_endpoints] and
+# [etherscan] into your project's foundry.toml (or use this file as is), then:
+#   FOUNDRY_PROFILE=qorechain forge script script/Deploy.s.sol --rpc-url qore_diana --broadcast
+#
+# Before an account can send on the EVM lane it needs a registered post-quantum key and a
+# live EVM authorisation window (opened on the native lane, PQC signed). Reads need neither.
+
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+
+[profile.qorechain]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+# The chain runs Prague rules; cancun output runs on it and on every common tool.
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+# The per-transaction gas cap from chain v3.3.0 (EIP-7825). As the local block gas limit it
+# makes `forge test` and the simulation step of `forge script` fail any call that would need
+# more than the network accepts, before anything is broadcast.
+gas_limit = 16777216
+# QoreChain bills at least half of the gas limit (min_gas_multiplier 0.5): keep the margin small,
+# e.g. `forge script ... --gas-estimate-multiplier 120` (the default is 130).
+# Chain ids: 9800 testnet (diana), 9801 mainnet.
+
+[rpc_endpoints]
+qore_diana = "https://evm-testnet.qore.host"
+qore_mainnet = "https://evm.qore.host"
+qore_local = "http://127.0.0.1:8545"
+
+# QoreChain explorer, Etherscan-compatible API, one path per network. The explorer accepts
+# any non-empty key today. Verify with `--verifier custom` (forge's etherscan verifier asks
+# for an Etherscan key on chains it does not know):
+#   forge verify-contract <addr> src/C.sol:C --verifier custom \
+#     --verifier-url https://explore.qore.network/api/etherscan/testnet --verifier-api-key any \
+#     --chain 9800 --watch
+[etherscan]
+qore_diana = { key = "any", url = "https://explore.qore.network/api/etherscan/testnet", chain = 9800 }
+qore_mainnet = { key = "any", url = "https://explore.qore.network/api/etherscan/mainnet", chain = 9801 }
