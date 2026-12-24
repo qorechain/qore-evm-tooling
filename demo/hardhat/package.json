@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "hardhat build",
-    "test": "node --test --test-concurrency=1 --test-force-exit test/"
+    "test": "node --test --test-concurrency=1 --test-force-exit test/*.test.js"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "^4.2.3",

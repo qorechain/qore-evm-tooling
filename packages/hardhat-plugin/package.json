@@ -25,7 +25,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test --test-force-exit test/"
+    "test": "node --test --test-force-exit test/*.test.js"
   },
   "peerDependencies": {
     "hardhat": "^3.0.0"
